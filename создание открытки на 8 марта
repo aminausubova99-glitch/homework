@@ -1,0 +1,251 @@
+import turtle
+
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 700
+SCREEN_COLOR = "lightcyan"
+TURTLE_SPEED = 0
+
+screen = turtle.Screen()
+screen.setup(SCREEN_WIDTH, SCREEN_HEIGHT)
+screen.bgcolor(SCREEN_COLOR)
+screen.title("С 8 Марта!")
+
+t = turtle.Turtle()
+t.speed(TURTLE_SPEED)
+t.hideturtle() 
+
+#оБЛАКА
+CLOUD_COLOR = "white"
+CLOUD_RADIUS = 25
+
+#солнце 
+SUN_COLOR = "orange"
+SUN_X = 260
+SUN_Y = 180
+SUN_RADIUS = 30
+SUN_RAYS = 12
+SUN_RAY_LENGTH = 35
+
+#сердечки 
+HEART_COLOR = "orangered"
+HEART_SIZE = 0.65
+
+#надписи которые по середине 
+MAIN_TEXT = "С 8 Марта!"
+MAIN_COLOR = "purple"
+MAIN_FONT = "Arial"
+MAIN_FONT_SIZE = 36
+
+SUB_TEXT = "Дорогие женщины!"
+SUB_COLOR = "black"
+SUB_FONT_SIZE = 24
+
+FINAL_TEXT = "Пусть каждый день будет ярким!"
+FINAL_COLOR = "skyblue"
+FINAL_FONT_SIZE = 14
+
+#цветочки 
+STEM_COLOR = "darkgreen"
+PETAL_COUNT = 6
+PETAL_RADIUS = 25
+CENTER_RADIUS = 7
+
+#трава 
+GRASS_COLOR = "lightgreen"
+GROUND_Y = -290
+
+screen = turtle.Screen()
+screen.setup(SCREEN_WIDTH, SCREEN_HEIGHT)
+screen.bgcolor(SCREEN_COLOR)
+screen.title("С 8 Марта!")
+
+t = turtle.Turtle()
+t.speed(TURTLE_SPEED)
+t.hideturtle()
+
+# =====================================================
+# ОБЛАКА
+# =====================================================
+
+def draw_cloud(t, x, y):
+
+    t.color(CLOUD_COLOR)
+
+    cloud_parts = [
+        (-25, 0, 25),
+        (0, 15, 30),
+        (25, 0, 25),
+        (0, -8, 25)
+    ]
+
+    for dx, dy, radius in cloud_parts:
+        t.penup()
+        t.goto(x + dx, y + dy - radius)
+        t.pendown()
+        t.begin_fill()
+        t.circle(radius)
+        t.end_fill()
+
+# =====================================================
+# СОЛНЦЕ
+# =====================================================
+
+def draw_sun(t):
+
+    t.color(SUN_COLOR)
+    t.width(3)
+
+    #лучи солнца
+    for i in range(SUN_RAYS):
+        t.penup()
+        t.goto(SUN_X, SUN_Y)
+        t.setheading(i * (360 / SUN_RAYS))
+        t.pendown()
+        t.forward(SUN_RADIUS + 10 + SUN_RAY_LENGTH)
+
+    t.penup()
+    t.goto(SUN_X, SUN_Y - SUN_RADIUS)
+    t.setheading(0)
+    t.pendown()
+    t.color(SUN_COLOR)
+    t.begin_fill()
+    t.circle(SUN_RADIUS)
+    t.end_fill()
+
+    t.pensize(1)
+
+# =====================================================
+# ДЕКОР
+# =====================================================
+
+def draw_heart(t, x, y):
+
+    t.penup()
+    t.goto(x, y)
+    t.setheading(140)
+    t.color(HEART_COLOR)
+    t.width(2)
+    t.pendown()
+
+    t.forward(35 * HEART_SIZE)
+    t.circle(-20 * HEART_SIZE, 200)
+    t.setheading(60)
+    t.circle(-20 * HEART_SIZE, 200)
+    t.forward(35 * HEART_SIZE)
+
+    t.width(1)
+
+def draw_decor(t):
+
+    #надпись
+    t.penup()
+    t.goto(0, 45)
+    t.color(MAIN_COLOR)
+    t.write(
+        MAIN_TEXT,
+        align="center",
+        font=(MAIN_FONT, MAIN_FONT_SIZE, "bold")
+    )
+
+    #вторая надпись
+    t.penup()
+    t.goto(0, 5)
+    t.color(SUB_COLOR)
+    t.write(
+        SUB_TEXT,
+        align="center",
+        font=(MAIN_FONT, SUB_FONT_SIZE, "normal")
+    )
+
+    #тертья надпись
+    t.penup()
+    t.goto(0, -25)
+    t.color(FINAL_COLOR)
+    t.write(
+        FINAL_TEXT,
+        align="center",
+        font=(MAIN_FONT, FINAL_FONT_SIZE, "normal")
+    )
+
+    draw_heart(t, -200, 65)
+    draw_heart(t, 200, 65)
+
+# =====================================================
+# ЦВЕТЫ
+# =====================================================
+
+def draw_flower(t, x, y, petal_color):
+
+    #стебельки 
+    t.penup()
+    t.goto(x, y)
+    t.setheading(90)
+    t.color(STEM_COLOR)
+    t.width(4)
+    t.pendown()
+    t.forward(100)
+
+    top_x, top_y = t.pos()
+
+    #лепестки
+    t.width(2)
+    t.color(petal_color)
+
+    for i in range(PETAL_COUNT):
+        t.penup()
+        t.goto(top_x, top_y)
+        t.setheading(i * 60)
+        t.forward(18)
+        t.pendown()
+        t.circle(PETAL_RADIUS)
+
+    #середина цветка
+    t.penup()
+    t.goto(top_x, top_y - 7)
+    t.color("orange")
+    t.pendown()
+    t.begin_fill()
+    t.circle(CENTER_RADIUS)
+    t.end_fill()
+
+    t.width(1)
+
+#=====================================================ь
+# ТРАВА
+# =====================================================
+
+def draw_grass(t):
+
+    t.color(GRASS_COLOR)
+    t.width(2)
+
+    for x in range(-320, 330, 18):
+
+        t.penup()
+        t.goto(x, GROUND_Y)
+        t.setheading(75 if x % 2 == 0 else 110)
+        t.pendown()
+        t.forward(45)
+
+    t.width(1)
+
+#три облака
+draw_cloud(t, -230, 190)
+draw_cloud(t, -60, 170)
+draw_cloud(t, 80, 190)
+
+#солнце
+draw_sun(t)
+
+#декор и надписи
+draw_decor(t)
+
+#три цветка
+draw_flower(t, -180, GROUND_Y, "tomato")
+draw_flower(t, 0, GROUND_Y, "yellow")
+draw_flower(t, 180, GROUND_Y, "blue")
+
+#трава
+draw_grass(t)
+
+turtle.done() 
